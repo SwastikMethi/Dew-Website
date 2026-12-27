@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-style="ripple">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dew — Your voice, at work on Windows</title>
+<meta name="description" content="Discover Dew, a conversational assistant for Windows. See it organise files, set up a workspace and remember your preferences in an interactive preview.">
+<link rel="icon" href="./media/dew.png">
+<link rel="preload" as="font" href="./media/bold.woff" type="font/woff" crossorigin>
+<link rel="preload" as="image" href="./media/dawn.webp">
+<link rel="stylesheet" href="./dew.css">
+<link rel="stylesheet" href="./story.css">
+<link rel="stylesheet" href="./desktop.css">
+<link rel="stylesheet" href="./app.css">
+<link rel="stylesheet" href="./journey.css">
+<link rel="stylesheet" href="./casement.css">
+</head>
+<body>
+<div id="page">
+<header class="wrap">
+<a class="brand" href="#home" aria-label="Dew home"><span class="mark"></span>Dew</a>
+<nav aria-label="Explore Dew">
+<a href="#story">How it works</a><a href="#desktop">Try a task</a><a href="#setup">Setup</a>
+</nav>
+<div class="head-tools"><button id="audioEnable" aria-label="Rain sounds" aria-pressed="false"><i data-i="Volume2"></i><span>Sound off</span></button><button data-open="app" class="app-link"><i data-i="AppWindow"></i>Preview app</button></div>
+</header>
+<main>
+<section id="journey" aria-label="Meet Dew">
+ <div id="cinema" class="opening">
+  <div class="ambient"></div>
+  <div id="portal" aria-hidden="true">
+   <div class="wallClip"><div class="landscape"></div></div>
+   <div class="haze"></div>
+   <canvas id="rain"></canvas>
+   <div class="timber">
+     <div class="recess"></div>
+     <div class="aperture">
+      <div class="casement">
+       <div class="glass"><canvas id="leafRain"></canvas></div>
+       <div class="latch"></div><div class="leaf-grip"></div>
+      </div>
+      <div class="pivot"></div><div class="pivot"></div>
+     </div>
+     <div class="roller">
+      <div class="shade"><div class="night-sky"></div><div class="crescent"></div></div>
+     </div>
+     <div class="crossbar"></div>
+   </div>
+   <div id="os">
+    <div class="deskIcons"></div>
+    <div class="workstation">
+     <div id="fileWindow"></div>
+     <div id="appPair"></div>
+     <div id="saved"><span></span>Layout saved</div>
+     <div class="osPointer"></div>
+    </div>
+    <div class="speaking"><span class="voicebars"></span><span></span></div>
+    <div class="dock"></div>
+   </div>
+  </div>
+  <div id="wetDemo"><div id="playground"></div><div class="toolbar"><span id="outcome" role="status">Your own files and apps stay untouched.</span><button class="textbtn" id="replay"><i data-i="RotateCcw"></i>Reset desk</button></div></div>
+  <div class="ray"></div>
+  <canvas id="magic" aria-hidden="true"></canvas>
+  <div class="window-tools" role="group" aria-label="Listening demo" inert>
+   <button id="openPane"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 20V4h18v16H3zm8-16v16m10-16-6 3v10l6 3M1 20h22"/></svg>Open window</button>
+   <span class="live-status" hidden><span class="voicebars"></span>Listening demo</span>
+   <button id="lowerShade"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v4H3zM4 8v7h13V8M4 12h13m3-4v11m-1 0h2M10.5 15v6m-2.5-2 2.5 2.5L13 19"/></svg>Close shade</button>
+   <span class="off-status" hidden><i data-i="MicOff"></i>Mic off</span>
+   <span role="status" class="sr-window"></span>
+  </div>
+  <div class="idea-drop" aria-hidden="true"></div>
+  <div class="memory-line" aria-hidden="true"></div>
+  <div class="quiet-message" aria-hidden="true">Dew is asleep.<small>With the shade down, Dew can’t hear you.</small></div>
+  <div class="dreams" aria-hidden="true"><i>z</i><i>z</i><i>z</i></div>
+  <div class="rest-shadow" aria-hidden="true"></div>
+  <div class="orbits" aria-hidden="true"><span>Voice</span><span>Actions</span><span>Memory</span></div>
+  <div class="firstLine">It starts with a drop.</div>
+  <div id="rainHero" class="rain-copy">
+    <h1>Just say it.<br><em>Dew it.</em></h1>
+    <p>Meet Dew, your free voice assistant for Windows. Talk through a task and let Dew take care of the clicks.</p>
+    <div class="actions"><button class="mainbtn" data-open="download"><i data-i="Windows"></i>Get Dew for Windows</button><button class="play" data-open="film"><span><i data-i="Play"></i></span>Watch film <small>0:17</small></button></div>
+  </div>
+  <div id="tourNotes">
+    <article class="rain-copy"><span class="kicker"><i data-i="AudioLines"></i>Voice</span><h2>Just keep <br>talking.</h2><p>Start my mic once. Ask me to open Downloads, then say “Sort these by type.” I’ll know which files you mean.</p></article>
+    <article class="rain-copy"><span class="kicker"><i data-i="MousePointer2"></i>Actions</span><h2>I’ll take it <br>from here.</h2><p>Watch me group your files into folders. Want to learn how? Switch to Guide and I’ll walk you through it.</p></article>
+    <article class="rain-copy"><span class="kicker"><i data-i="Bookmark"></i>Memory</span><h2>Same as <br>last time?</h2><p>Tell me to remember your layout. Next time you say “Open my usual workspace,” I’ll put Calendar on the left and Notes on the right.</p></article>
+    <article class="rain-copy"><span class="kicker"><i data-i="Monitor"></i>Interactive demo</span><h2>Your turn.</h2><p>Choose a request. I’ll show you what I’d do on a simulated desktop.</p><div id="rainActions"><div class="choices" id="tasks" role="group" aria-label="Try a task"></div></div></article>
+  </div>
+  <button id="waterDew" aria-label="Say hi to Dew"><span class="light"></span><span class="twin"></span><span class="figure"></span></button>
+  <div class="scroll-call"><span class="mouse"></span><span>Scroll with Dew</span></div>
+  <div class="cinemaFoot">
+   <button class="cinemaReplay"><i data-i="RotateCcw"></i><span>Replay intro</span></button>
+   <div class="chapters" aria-label="Story chapters"></div>
+   <button data-open="tour" aria-label="Quick tour"><i data-i="CirclePlay"></i>Quick tour</button>
+  </div>
+  <div class="introTools"><button id="skip">Skip intro</button></div>
+ </div>
+</section>
+
+<section id="setup" class="wrap">
+<div class="end-copy">
+<span class="kicker">First launch</span>
+<h2>Make Dew yours.</h2>
+<p>Connect a provider, choose a model for planning and set up a voice model on your PC.</p>
+<div class="actions">
+<button class="mainbtn" data-open="app"><i data-i="AppWindow"></i>Preview app</button>
+<button class="play" data-open="download"><i data-i="Windows"></i>Get for Windows</button>
+</div>
+</div>
+<button class="widget" data-open="app" aria-label="Preview Dew’s first launch"><img src="./media/hello.webp" alt=""><span><strong>Listening</strong><span class="voicebars"></span></span><i data-i="Mic"></i></button>
+</section>
+</main>
+<footer class="wrap"><a href="#home" class="brand"><span class="mark"></span>Dew</a><a href="./app.html">Open Dew</a>
+<a href="https://github.com/SwastikMethi/Dew">GitHub</a>
+<a href="https://github.com/SwastikMethi/Dew/blob/main/clients/windows/README.md#terra-bar-with-local-speech">Windows setup</a>
+<a href="https://github.com/SwastikMethi/Dew/issues">Support</a><a href="#home">Back to top</a></footer>
+</div>
+<div id="overlay" hidden><section id="popup" role="dialog" aria-modal="true" aria-label="Dew preview"></section></div>
+<script src="./icons.js"></script><script src="./dew3d.js"></script><script src="./dew.js"></script><script src="./demo.js"></script><script src="./desktop.js"></script><script src="./weather.js"></script><script src="./casement.js"></script><script src="./journey.js"></script>
+</body></html>
