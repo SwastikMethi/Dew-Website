@@ -1,5 +1,10 @@
 'use strict'
 function visitSection(name){
+ if(name==='feedback'){
+  document.querySelector('#feedback input').focus({preventScroll:true})
+  document.getElementById(name).scrollIntoView({behavior:'instant'})
+  return
+ }
  if(name==='install'||name==='troubleshooting'){
   const help=document.getElementById(name)
   help.open=true

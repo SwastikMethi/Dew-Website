@@ -21,7 +21,8 @@ test('both entry points use local assets and simulated demos', () => {
     if (!/\.(html|m?js|css)$/.test(name) && name !== '_redirects') continue
     const source = read(name)
     assert.doesNotMatch(source, /github|(?:src|href)=["'](?:https?:)?\/\//i, name)
-    assert.doesNotMatch(source, /getUserMedia|getDisplayMedia|new WebSocket|\bfetch\s*\(/, name)
+    const local = name === 'feedback.js' ? source.replace("fetch('/feedback',", '') : source
+    assert.doesNotMatch(local, /getUserMedia|getDisplayMedia|new WebSocket|\bfetch\s*\(/, name)
     for (const [, link, media] of source.matchAll(/(?:src|href)="\.\/([^"#?]+)"|\b(media\/[\w.-]+\.\w+)/g)) {
       const file = link || media
       assert.ok(statSync(new URL(file, site)).size, file)

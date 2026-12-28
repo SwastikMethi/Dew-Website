@@ -123,12 +123,28 @@
 </div>
 <button class="widget" data-open="app" aria-label="Preview Dew’s first launch"><img src="./media/hello.webp" alt=""><span><strong>Listening</strong><span class="voicebars"></span></span><i data-i="Mic"></i></button>
 </section>
+<section id="feedback" class="wrap" aria-labelledby="feedback-title">
+<div>
+<span class="kicker">Feedback</span>
+<h2 id="feedback-title">How’s Dew<br>working for you?</h2>
+<p>Tell us what helped, what got in the way or what you’d like Dew to do next.</p>
+</div>
+<form method="post" action="/feedback">
+<label>Name <span>(optional)</span><input name="name" autocomplete="name" maxlength="80"></label>
+<label hidden>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<label>Feedback<textarea name="feedback" rows="5" maxlength="2000" required aria-describedby="feedback-note"></textarea></label>
+<small id="feedback-note">Your feedback is stored privately in Cloudflare D1. Leave out passwords, API keys and security reports.</small>
+<button class="mainbtn" disabled>Send feedback</button>
+<div role="status" tabindex="-1"></div>
+</form>
+</section>
 </main>
 <footer class="wrap"><a href="#home" class="brand"><span class="mark"></span>Dew</a><a href="./app.html">Open Dew</a>
 <a href="#install">Windows setup</a>
-<a href="#troubleshooting">Troubleshooting</a><a href="#home">Back to top</a></footer>
+<a href="#troubleshooting">Troubleshooting</a><a href="#feedback">Feedback</a><a href="#home">Back to top</a></footer>
 </div>
 <div id="overlay" hidden><section id="popup" role="dialog" aria-modal="true" aria-label="Dew preview"></section></div>
 <script src="./icons.js"></script><script src="./dew3d.js"></script><script src="./dew.js"></script><script src="./demo.js"></script><script src="./desktop.js"></script><script src="./weather.js"></script><script src="./casement.js"></script><script src="./journey.js"></script>
+<script src="./feedback.js"></script>
 <script type="module" src="./download.js"></script>
 </body></html>
