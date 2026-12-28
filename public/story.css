@@ -115,3 +115,13 @@ html.sample{scrollbar-width:none;scrollbar-gutter:auto}
 .sample .scroll-tip{display:none}
 .sample #overlay{padding:14px}
 .sample #popup{max-height:calc(100dvh - 40px)}
+#feedback{display:grid;grid-template-columns:1fr 1fr;gap:6vw;padding-block:clamp(48px,7vw,116px);border-block:1px solid var(--line);scroll-margin-top:70px}
+#feedback h2{font-size:clamp(2.25rem,4.6vw,5rem);margin:18px 0}
+#feedback p{max-width:400px}
+#feedback form{display:grid;gap:18px;max-width:560px;font:1rem/1.5 var(--head)}
+#feedback :is(input,textarea){display:block;width:100%;margin-top:6px;padding:14px 16px;border:1px solid #8599b5;border-radius:16px;resize:vertical;color:var(--fg);background:#f8fbff;font:1rem/1.5 var(--regular)}
+#feedback :focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+#feedback small,#feedback label span{color:var(--muted);font: .9rem/1.5 var(--regular)}
+#feedback button{justify-self:start}
+#feedback [role=status]{min-height:1.5em}
+@media(max-width:760px){#feedback{grid-template-columns:1fr;gap:32px}#feedback button{width:100%}}

@@ -28,3 +28,16 @@ Pages preview or `npx wrangler pages dev public` to exercise the download.
 3. If a download fails, restore a known good Pages deployment with local help.
    Revert the matching change on main, or restore `export default null` in
    `public/windows.mjs` to disable downloads. Verify both buttons again.
+## Feedback setup
+
+The form at `/#feedback` posts to the Pages Function at `/feedback`. A static server alone cannot save messages. Run `node --test` before deployment.
+
+1. Create two D1 databases, `dew-feedback-preview` and `dew-feedback`. Run [the schema](migrations/0001_feedback.sql) once in each D1 console. In the getdew Pages project, bind `FEEDBACK_DB` to the preview database for Preview and to the other database for Production. Keep preview isolated from production data and credentials.
+2. Create a Google Apps Script project for each environment using [feedback.gs](scripts/feedback.gs). In Project Settings → Script Properties set `ALERT_TO` to the owner’s approved inbox and `ALERT_SECRET` to a different random secret of at least 32 bytes for each environment. Deploy as a web app running as the owner, accessible to anyone. Authorize MailApp privately. Only a matching secret triggers the fixed email.
+3. In the corresponding Pages environment, add encrypted secrets `ALERT_URL` (the web app’s HTTPS /exec URL) and `ALERT_SECRET`. Keep these out of source and build output. Redeploy after changes. Limit preview secrets to trusted code.
+4. Test a preview on mobile and desktop. With permission, send one marked message. Check the inbox for a generic notification and run `SELECT * FROM feedback ORDER BY id DESC LIMIT 10` in the preview D1 console. Treat the values as untrusted plain text. Confirm both download buttons and the simulated app still work.
+5. After review, merge to main for the production Pages deployment. Repeat with permission at https://getdew.pages.dev/#feedback using the production database. Roll back the Pages deployment if submissions or downloads fail. Keep the D1 databases.
+
+A single atomic insert caps the beta at ten saved messages per rolling minute across the site. A burst can temporarily block other users. Mail quotas can be reached independently. An alert failure logs only the row ID and leaves the saved message intact. Check D1 directly if alerts stop. Remove `ALERT_URL` and redeploy to suspend alerts.
+
+For local development, run `npx wrangler pages dev public --d1 FEEDBACK_DB=local-feedback` with no alert secrets. Apply the schema to the isolated local binding before submitting test data. Never use production secrets locally.
