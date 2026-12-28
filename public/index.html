@@ -106,15 +106,29 @@
 <button class="mainbtn" data-open="app"><i data-i="AppWindow"></i>Preview app</button>
 <button class="play" data-open="download"><i data-i="Windows"></i>Get for Windows</button>
 </div>
+<div class="windows-help">
+<details id="install">
+<summary>Install Dew on Windows</summary>
+<p id="availability">The Windows x64 installer is coming soon. You can try the setup in Preview app today.</p>
+<p>After downloading, open the MSI on a Windows x64 PC and follow the prompts. If you’re upgrading, quit Dew from the system tray first.</p>
+<p>Open Dew from Start, sign in and choose a provider. Try a typed request before setting up your microphone.</p>
+</details>
+<details id="troubleshooting">
+<summary>Troubleshooting</summary>
+<p><strong>Download interrupted?</strong> Delete the incomplete file and retry from this page. If the installer is unavailable, try again later.</p>
+<p><strong>Windows blocked the installer?</strong> The beta is unsigned. Keep Windows protection on. Ask your administrator on a managed PC or wait for a signed release.</p>
+<p><strong>No voice input?</strong> Check microphone access in Windows Settings and select the right input device. You can still type a request.</p>
+</details>
+</div>
 </div>
 <button class="widget" data-open="app" aria-label="Preview Dew’s first launch"><img src="./media/hello.webp" alt=""><span><strong>Listening</strong><span class="voicebars"></span></span><i data-i="Mic"></i></button>
 </section>
 </main>
 <footer class="wrap"><a href="#home" class="brand"><span class="mark"></span>Dew</a><a href="./app.html">Open Dew</a>
-<a href="https://github.com/SwastikMethi/Dew">GitHub</a>
-<a href="https://github.com/SwastikMethi/Dew/blob/main/clients/windows/README.md#terra-bar-with-local-speech">Windows setup</a>
-<a href="https://github.com/SwastikMethi/Dew/issues">Support</a><a href="#home">Back to top</a></footer>
+<a href="#install">Windows setup</a>
+<a href="#troubleshooting">Troubleshooting</a><a href="#home">Back to top</a></footer>
 </div>
 <div id="overlay" hidden><section id="popup" role="dialog" aria-modal="true" aria-label="Dew preview"></section></div>
 <script src="./icons.js"></script><script src="./dew3d.js"></script><script src="./dew.js"></script><script src="./demo.js"></script><script src="./desktop.js"></script><script src="./weather.js"></script><script src="./casement.js"></script><script src="./journey.js"></script>
+<script type="module" src="./download.js"></script>
 </body></html>

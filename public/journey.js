@@ -1,5 +1,12 @@
 'use strict'
 function visitSection(name){
+ if(name==='install'||name==='troubleshooting'){
+  const help=document.getElementById(name)
+  help.open=true
+  help.querySelector('summary').focus({preventScroll:true})
+  help.scrollIntoView({block:'center'})
+  return
+ }
  if(name!=='setup'){window.dewTravel({home:0,story:1,desktop:4.1}[name]||0)}
  else document.getElementById(name)?.scrollIntoView()
 }
@@ -321,5 +328,6 @@ fit()
 if(!params.has('sample')&&!location.hash&&!params.has('view')&&scrollY<24&&!reduced.matches)intro()
 else skip()
 if(location.hash)requestAnimationFrame(()=>visitSection(location.hash.slice(1)))
+window.addEventListener('hashchange',()=>visitSection(location.hash.slice(1)))
 })()
 

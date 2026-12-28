@@ -1,0 +1,66 @@
+name: Prepare Windows download
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published Dew version (vMAJOR.MINOR.PATCH)
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency: windows-download
+
+jobs:
+  propose:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Verify public release and test both download states
+        run: |
+          node scripts/update-download.mjs "$TAG" | tee "$RUNNER_TEMP/review.md"
+          node --test
+        shell: bash
+      - name: Propose the verified version for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git diff --quiet -- public/windows.mjs && exit 0
+          branch="download/$TAG"
+          gh auth setup-git
+          git fetch origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" || { echo "Main changed. Retry."; exit 1; }
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            git fetch origin "$branch"
+            git diff --exit-code FETCH_HEAD -- public/windows.mjs
+          else
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add public/windows.mjs
+            git commit -m "Offer Dew $TAG for Windows"
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          if [[ -n "$(gh pr list --state open --head "$branch" --base main --json number --jq '.[].number')" ]]; then
+            echo "Review already open for $TAG"
+            exit 0
+          fi
+          {
+            echo
+            echo "Installer checksum verified. Website tests passed."
+            echo "Check both buttons in the signed-out Pages preview, compare the hashes, and confirm all requests stay on Dew."
+            echo "Review only the newest version. Recheck the release and changed files before merging."
+            gh pr list --state open --json headRefName,url --jq '.[] | select(.headRefName | startswith("download/")) | "Other pending download proposal: " + .url'
+          } >> "$RUNNER_TEMP/review.md"
+          gh pr create --base main --head "$branch" --title "Offer Dew $TAG for Windows" --body-file "$RUNNER_TEMP/review.md"

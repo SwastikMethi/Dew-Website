@@ -6,10 +6,10 @@ const site = new URL('../public/', import.meta.url)
 const read = name => readFileSync(new URL(name, site), 'utf8')
 const home = read('index.html')
 
-test('Dew source, setup and support stay available before release', () => {
-  const repo = 'https://github.com/SwastikMethi/Dew'
-  for (const path of ['', '/blob/main/clients/windows/README.md#terra-bar-with-local-speech', '/issues']) {
-    assert.ok(home.includes(`href="${repo}${path}"`), path)
+test('setup and troubleshooting stay on Dew before and after release', () => {
+  for (const id of ['install','troubleshooting']) {
+    assert.ok(home.includes(`href="#${id}"`))
+    assert.ok(home.includes(`<details id="${id}">`))
   }
   assert.equal(home.match(/data-open="download"/g)?.length, 2)
   assert.match(read('dew.js'), /Dew is coming to Windows/)
@@ -18,8 +18,9 @@ test('Dew source, setup and support stay available before release', () => {
 
 test('both entry points use local assets and simulated demos', () => {
   for (const name of readdirSync(site)) {
-    if (!/\.(html|js|css)$/.test(name)) continue
+    if (!/\.(html|m?js|css)$/.test(name) && name !== '_redirects') continue
     const source = read(name)
+    assert.doesNotMatch(source, /github|(?:src|href)=["'](?:https?:)?\/\//i, name)
     assert.doesNotMatch(source, /getUserMedia|getDisplayMedia|new WebSocket|\bfetch\s*\(/, name)
     for (const [, link, media] of source.matchAll(/(?:src|href)="\.\/([^"#?]+)"|\b(media\/[\w.-]+\.\w+)/g)) {
       const file = link || media

@@ -42,6 +42,18 @@ article p,.end-copy p,.center p{margin-top:23px;max-width:455px}
 .toolbar{display:flex;align-items:center;gap:1rem;justify-content:space-between;margin-top:20px;color:var(--muted);font-size:.9375rem;letter-spacing:-.02em}.textbtn{white-space:nowrap;color:var(--fg);font-size:.9375rem}
 #setup{display:flex;align-items:center;justify-content:space-between;min-height:71vh;gap:24px;padding-block:130px}
 .end-copy{max-width:62%}.end-copy .actions{margin-top:32px}
+.windows-help{margin-top:32px;max-width:455px;text-align:left;border-top:1px solid var(--line)}
+.windows-help details{border-bottom:1px solid var(--line)}
+.windows-help summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;padding:15px 0;font:1rem var(--head);letter-spacing:-.025em}
+.windows-help summary::-webkit-details-marker{display:none}
+.windows-help summary::after{content:'+';font-size:1.3rem;color:var(--brand)}
+.windows-help details[open] summary::after{content:'−'}
+.windows-help summary:hover{color:var(--brand)}
+.windows-help summary:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.windows-help details p{font-size:.94rem;margin:0 0 15px;overflow-wrap:anywhere}
+.actions a{display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.release-note{display:block;margin-top:14px;font-size:.83rem;line-height:1.5;color:#253f5b;pointer-events:auto}
+.release-note a{text-decoration:underline;text-underline-offset:3px}
 .widget{border:1px solid var(--line);border-radius:100px;padding:13px 22px 13px 5px;background:var(--sheet);box-shadow:var(--shadow),0 0 112px 35px #1aa5ff1e;display:flex;gap:16px;align-items:center;margin-right:4vw;animation:bob 4s ease infinite;position:relative}
 .widget img{width:100px;margin:-38px 0 -6px}.widget strong{display:block;font:1.27rem DMS;letter-spacing:-.03em}
 .widget i{padding:16px;border-radius:100%;font-size:1.3rem;background:#0965ff;color:white;margin-left:22px}.widget .voicebars{gap:5px;height:19px;margin-top:4px}
