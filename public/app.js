@@ -66,6 +66,12 @@ function film(mode){
  const poster=setup?'./media/walkthrough.jpg':'./media/cover.jpg'
  modal(title,'<video playsinline autoplay controls aria-label="'+title+'" poster="'+poster+'"><source src="'+src+'" type="video/mp4"></video>','film')
 }
+function requestLink(p,then){
+ const a=providers[p]
+ afterLink=then
+ modal(a.name,`<div class="sample-link">${logo(p)}${label(a.method,a.hint)}</div><div class="note">${I('Info')}<span>This is a preview. No account, password or API key will be requested.</span></div>
+ <div class="row-end">${btn('dismiss','Cancel','subtle')}${btn('linked',p===1?'Preview handoff':'Simulate connection','primary',p)}</div>`)
+}
 function confirmAction(title,detail,action,id,verb){
  modal(title,`<p>${detail}</p><div class="row-end">${btn('dismiss','Cancel','subtle')}${btn(action,verb,'danger',id)}</div>`)
 }

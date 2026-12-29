@@ -1,10 +1,35 @@
 import { test } from 'node:test'
+import { runInNewContext } from 'node:vm'
 import assert from 'node:assert/strict'
 import { readFileSync, statSync, readdirSync } from 'node:fs'
 
 const site = new URL('../public/', import.meta.url)
 const read = name => readFileSync(new URL(name, site), 'utf8')
 const home = read('index.html')
+
+test('remote providers require a simulated connection in setup and settings', () => {
+  const events = read('events.js').split('document.addEventListener')[0]
+  for (const action of ['connect-next', 'activate']) for (const i of [0, 1, 2]) {
+    const dialog = { replaceChildren() {}, showModal() { this.open = true }, close() { this.open = false } }
+    const demo = runInNewContext(read('app.js') + '\n' + events + `
+      chosen = ${i}
+      go = page => screenId = page
+      redraw = () => {}
+      ;({ actions, prefs, get page() { return screenId } })
+    `, { document: { querySelector: () => dialog }, icons: {}, matchMedia: () => ({}),
+      runActions: {}, launch() {}, restoreApp() {}, minimize() {} })
+    const { actions, prefs } = demo
+    actions[action](i)
+    assert.equal(dialog.open, true)
+    assert.ok(dialog.innerHTML.includes(`data-do="linked" data-id="${i}"`))
+    assert.equal(prefs.active, null)
+    actions.linked(i)
+    assert.ok(prefs.accounts.includes(i))
+    assert.equal(dialog.open, false)
+    if (action === 'activate') assert.equal(prefs.active, i)
+    else assert.equal(demo.page, 'planner')
+  }
+})
 
 test('both policies are reachable from setup and the footer without a download', () => {
   const setup = home.match(/<details id="install">([\s\S]*?)<\/details>/)[1]
