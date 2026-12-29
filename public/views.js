@@ -11,7 +11,7 @@ function bubbles(){
  return '<div class="beads" aria-hidden="true">'+[[16,32,44],[76,23,18],[87,55,48],[84,42,9],[23,62,19],[10,52,10],[63,14,10],[33,22,13],[68,66,22],[88,26,30],[14,70,9],[91,66,15]].map(([x,y,s],i)=>`<i class="bubble" style="left:${x}%;top:${y}%;--size:${s}px;--lag:-${i*.81}s"></i>`).join('')+'</div>'
 }
 const actorSlot=pose=>`<div class="actor-slot" data-pose="${pose}"></div>`
-const filmBtn=()=>btn('film',I('CirclePlay')+'Watch intro <small>0:17</small>','film-link')
+const filmBtn=()=>btn('film',I('CirclePlay')+'Watch intro <small>1:00</small>','film-link')
 const dots=i=>`<div class="steps" aria-label="Step ${i+1} of 3">${['Provider','Planner','Voice'].map((name,j)=>`<span class="${i===j?'current':j<i?'past':''}"><b>${j<i?I('Check'):j+1}</b>${name}</span>`).join('')}</div>`
 function welcome(){
  return `<div class="intro enter">
@@ -57,9 +57,15 @@ function tour(){
  ${btn('lesson',(tourIndex===2?(prefs.complete?'Done':'Set up Dew'):'Next')+next,'primary',tourIndex+1)}</div></div>`
 }
 function playTour(){const pc=$('#tourPC');putDesk(pc);unmount=demo(pc,tourIndex,null,false)}
-function setupFrame(i,title,desc,body,action,button,disabled=false){
+let modelSearch=''
+function previewModels(){
+ const query=modelSearch.trim().toLowerCase()
+ return providers[chosen].models.map(([name,sub],i)=>name.toLowerCase().includes(query)?
+  choice('plan',i,chosen===3?badge('Cpu'):logo(chosen),name,sub,plan===i):'').join('')||note('No models match this search.')
+}
+function setupFrame(i,title,desc,body,action,button,disabled=false,filter=''){
  return `<section class="setup enter">
- <div class="setup-main">${dots(i)}<h1>${title}</h1><p>${desc}</p>
+ <div class="setup-heading">${dots(i)}<h1>${title}</h1><p>${desc}</p>${filter}</div><div class="setup-main">
  <div class="options">${body}</div>
  <div class="footnote">${I('Info')}<span>Preview only. Connections and downloads are simulated.</span></div></div>
  <div class="setup-bottom">${btn('go',I('ArrowLeft')+'Back','plain',['welcome','provider','planner'][i])}
@@ -76,8 +82,10 @@ function provider(){
 function planner(){
  const local=chosen===3,data=providers[chosen],ready=!local||installed(plan+2)
  return setupFrame(1,chosen===1?'Choose a Claude Code model.':'Choose a planning model.',chosen===1?'Claude Code will handle your request in its own app.':'This model turns your requests into steps Dew can follow.',
- data.models.map(([name,sub],i)=>choice('plan',i,local?badge('Cpu'):logo(chosen),name,sub,plan===i)).join('')+
- (job&&local?progress(job.k):''),'plan-next',ready?'Continue':job?'Downloading…':'Download & continue',!!job&&!ready)
+ '<div id="model-results" aria-live="polite">'+previewModels()+'</div>'+
+ (job&&local?progress(job.k):''),'plan-next',ready?'Continue':job?'Downloading…':'Download & continue',!!job&&!ready,
+ '<div class="model-search"><input type="search" id="model-search" aria-label="Search models" placeholder="Search models">'+
+ btn('clearModelSearch','Clear','secondary')+'</div><small class="selected-model">Selected: '+data.models[plan][0]+'</small>')
 }
 function speechSetup(){
  const ready=speech===2||installed(speech)
@@ -160,7 +168,7 @@ function settingsPage(){
  group('Preview',item('First launch','Replay the introduction and adjust your setup.',btn('go','Replay','secondary','welcome'))+item('Reset preview','Clear saved choices and sample memories.',btn('reset','Reset','subtle')))+note(ephemeral?'Browser storage is unavailable. Changes will last for this visit only.':'Settings are saved in this browser. Windows startup and system controls are simulated.'))
 }
 function helpPage(){
- return page('Walkthrough','Get to know Dew at your own pace.',`<button class="movie" data-do="film"><img alt="" src="./media/cover.jpg"><span>${I('CirclePlay')}Meet Dew <small>0:17</small></span></button>`+
+ return page('Walkthrough','Get to know Dew at your own pace.',`<button class="movie" data-do="film"><img alt="" src="./media/cover.jpg"><span>${I('CirclePlay')}Meet Dew <small>1:00</small></span></button><button class="movie" data-do="film" data-id="setup"><img alt="" src="./media/walkthrough.jpg"><span>${I('CirclePlay')}Complete setup walkthrough <small>4:04</small></span></button>`+
  group('Get started',btn('tour',badge('CirclePlay')+label('Take the tour','Voice, memory and desktop actions')+chev,'setting link-row')+linkRow('provider','Set up Dew','Provider, planning model and voice','Settings2'))+tryTasks())
 }
 const pages={welcome,tour,provider,planner,speech:speechSetup,finish,home:homePage,providers:providerPage,models:modelsPage,voice:voicePage,memory:memoryPage,settings:settingsPage,help:helpPage}

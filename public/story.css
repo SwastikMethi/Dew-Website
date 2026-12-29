@@ -126,3 +126,10 @@ html.sample{scrollbar-width:none;scrollbar-gutter:auto}
 #feedback button{justify-self:start}
 #feedback [role=status]{min-height:1.5em}
 @media(max-width:760px){#feedback{grid-template-columns:1fr;gap:32px}#feedback button{width:100%}}
+
+.setup-video{margin:22px 0}
+.setup-video h3{font-size:1rem;margin:0 0 8px}
+.setup-video h3 small{margin-left:6px;font-weight:400}
+.setup-video video{display:block;width:100%;max-width:620px;border-radius:14px}
+#feedback #log-review:not([hidden]){display:grid;gap:6px}
+#feedback #remove-log{justify-self:start}

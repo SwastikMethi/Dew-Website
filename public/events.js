@@ -42,6 +42,7 @@ const actions={
   if(!connected(i))prefs.accounts.push(i)
   save();dismiss();afterLink?.();afterLink=null
  },
+ clearModelSearch(){modelSearch='';$('#model-search').value='';$('#model-results').innerHTML=previewModels();$('#model-search').focus()},
  plan(i){plan=i;mountPage('planner',true)},
  'plan-next'(){
   if(chosen!==3&&!connected(chosen)){go('provider');return}
@@ -90,6 +91,11 @@ const actions={
   chosen=plan=tourIndex=speech=0;go('welcome',true)
  }
 }
+document.addEventListener('input',e=>{
+ if(e.target.id!=='model-search')return
+ modelSearch=e.target.value
+ $('#model-results').innerHTML=previewModels()
+})
 document.addEventListener('click',e=>{
  const target=e.target.closest('[data-do]')
  if(!target||target.disabled)return

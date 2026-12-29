@@ -14,7 +14,7 @@ function openDialog(kind){
  activeDialog=kind;overlay.hidden=false;$('#page').inert=true;root.style.overflow='hidden'
  popup.className=kind;popup.setAttribute('aria-label',kind==='film'?'Meet Dew':'Get Dew for Windows')
  if(kind==='film'){
- popup.innerHTML=closebtn+'<video controls autoplay playsinline poster="./media/cover.jpg" aria-label="Dew drops from a plane, swims to the shore and emerges as your Windows assistant. Instrumental audio."><source src="./media/film.mp4" type="video/mp4"><source src="./media/film.webm" type="video/webm"></video>'
+ popup.innerHTML=closebtn+'<video controls autoplay playsinline poster="./media/cover.jpg" aria-label="Dew: The Dive Homecoming"><source src="./media/film.mp4" type="video/mp4"></video>'
  }else if(kind==='download'){
  popup.innerHTML=closebtn+`<img src="./media/hello.webp" alt=""><span class="kicker">Windows release</span><h2>Dew is coming to Windows.</h2><p>The full installer will be available here when Dew launches. For now, try the desktop demo or walk through setup.</p><div class="actions"><button class="mainbtn" data-open="app">${I('AppWindow')}Preview app</button><button data-try class="play">Try a task</button></div>`
  }

@@ -59,14 +59,12 @@ function modal(title,content,cls=''){
  sheet.innerHTML=`<div class="dialog-title"><h2 id="modalTitle">${title}</h2>${ic('dismiss','X','Close')}</div>${content}`
  sheet.showModal()
 }
-function film(){
- modal('Meet Dew','<video playsinline autoplay controls aria-label="Dew introduction" poster="./media/cover.jpg"><source src="./media/film.mp4" type="video/mp4"><source src="./media/film.webm" type="video/webm"></video>','film')
-}
-function requestLink(p,then){
- const a=providers[p]
- afterLink=then
- modal(a.name,`<div class="sample-link">${logo(p)}${label(a.method,a.hint)}</div><div class="note">${I('Info')}<span>This is a preview. No account, password or API key will be requested.</span></div>
- <div class="row-end">${btn('dismiss','Cancel','subtle')}${btn('linked',p===1?'Preview handoff':'Simulate connection','primary',p)}</div>`)
+function film(mode){
+ const setup=mode==='setup'
+ const title=setup?'Complete setup walkthrough':'Meet Dew'
+ const src=setup?'./media/walkthrough.mp4':'./media/film.mp4'
+ const poster=setup?'./media/walkthrough.jpg':'./media/cover.jpg'
+ modal(title,'<video playsinline autoplay controls aria-label="'+title+'" poster="'+poster+'"><source src="'+src+'" type="video/mp4"></video>','film')
 }
 function confirmAction(title,detail,action,id,verb){
  modal(title,`<p>${detail}</p><div class="row-end">${btn('dismiss','Cancel','subtle')}${btn(action,verb,'danger',id)}</div>`)
@@ -106,6 +104,7 @@ function mountPage(dest,keep=false){
  if((dest==='speech'||dest==='finish')&&prefs.active===null)dest='provider'
  if(dest==='finish'&&!prefs.complete)dest='speech'
  const oldTop=main.scrollTop
+ const listTop=keep?$('.setup-main',main)?.scrollTop:0
  const focus=keep&&document.activeElement?.dataset.do?[document.activeElement.dataset.do,document.activeElement.dataset.id]:null
  unmount();unmount=()=>{};park();dismiss()
  shell.classList.remove('menu')
@@ -116,6 +115,8 @@ function mountPage(dest,keep=false){
  side.innerHTML=rail()
  main.innerHTML=pages[dest]()
  main.scrollTop=keep?oldTop:0
+ if($('.setup-main',main))$('.setup-main',main).scrollTop=listTop||0
+ if(dest==='planner')$('#model-search').value=modelSearch
  if(!keep)main.focus({preventScroll:true})
  else if(focus)$$('button',main).find(e=>e.dataset.do===focus[0]&&e.dataset.id===focus[1])?.focus({preventScroll:true})
  if(dest==='tour')playTour()
@@ -124,6 +125,7 @@ function mountPage(dest,keep=false){
  document.title=(sections[dest]?.[1]||'Welcome')+' · Dew for Windows'
 }
 function go(name,replace=false){
+ if(name==='planner')modelSearch=''
  if(shell.hidden)restoreApp()
  if(name==='provider'&&screenId!=='planner'){chosen=prefs.active??0;plan=prefs.model[chosen];speech=prefs.complete?prefs.voice:0}
  const newHash='#'+name
