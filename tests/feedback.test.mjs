@@ -2,7 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
-import {onRequest} from '../lib/feedback.mjs'
+import {onRequest, onAppFeedback} from '../lib/feedback.mjs'
+
+import {maskLog, validLog} from '../public/feedback-log.mjs'
 
 const origin = 'https://getdew.pages.dev'
 function post(data, headers = {}) {
@@ -18,7 +20,7 @@ test('only valid same-origin messages reach D1', async () => {
     [new Request(origin + '/feedback'), 405],
     [post({feedback:'x'}, {origin:'https://other.example'}), 403],
     [post({feedback:'x'}, {'content-type':'text/plain'}), 415],
-    [post({feedback:'x'.repeat(17000)}), 413],
+    [post({feedback:'x'}, {'content-length':'4000000'}), 413],
     ...[null, {}, {feedback:42}, {feedback:'  '}, {feedback:'x', website:'spam'},
       {feedback:'x',name:42}, {feedback:'x',name:'a'.repeat(81)}, {feedback:'x'.repeat(2001)}]
       .map(data => [post(data), 400])
@@ -76,7 +78,7 @@ test('Apps Script verifies the secret and fixes the recipient and message', () =
 test('the browser keeps a failed draft and blocks duplicate submissions', async () => {
   const button = {}, status = {focus() {}}, message = {value:'draft'}
   const form = {
-    querySelector: selector => selector === 'button' ? button : status,
+    querySelector: selector => selector === 'button[type=submit]' ? button : status,
     elements: Object.assign([message], {feedback: message}),
     reset() { message.value = '' }
   }
@@ -105,4 +107,71 @@ test('the browser keeps a failed draft and blocks duplicate submissions', async 
   await retry
   assert.equal(message.value,'')
   assert.match(status.textContent,/saved/)
+})
+
+test('the log preview masks common secrets and the server validates the attachment again', async () => {
+  const unmasked = '{"api_key":"private-example","result":"error"}'
+  const masked = '{"api_key":"[masked]","result":"error"}'
+  assert.equal(maskLog(unmasked), masked)
+  assert.equal(maskLog(masked), masked)
+  const escaped = JSON.stringify({password:'start"private-tail',token:'private-token',secret:'private-secret'})
+  assert.deepEqual(JSON.parse(maskLog(escaped)),{password:'[masked]',token:'[masked]',secret:'[masked]'})
+  assert.equal(validLog('x'.repeat(512*1024),'valid.jsonl'),true)
+  for (const log of [{name:'binary.exe',text:'text'}, {name:'bad.log',text:'a\0b'},
+    {name:'too-long.log',text:'x'.repeat(512*1024+1)}, {name:'bad.txt',text:1}]) {
+    assert.equal(validLog(log.text,log.name),false)
+    assert.equal((await onRequest({request:post({feedback:'test',log})})).status,400)
+  }
+  let row
+  const env = {FEEDBACK_DB:{prepare:sql=>{
+    assert.match(sql,/log_text/)
+    return {bind:(...values)=>({run:()=>{
+      row=values
+      return {success:true,meta:{changes:1,last_row_id:1}}
+    }})}
+  }}}
+  const context = {request:post({feedback:'test',log:{name:'sample.json',text:unmasked}}),env,waitUntil:()=>{}}
+  const warn = console.warn
+  console.warn = () => {}
+  try { assert.equal((await onRequest(context)).status,201) }
+  finally { console.warn = warn }
+  assert.deepEqual(row,[null,'test',masked])
+})
+
+test('app reports accept only fixed fields and save and alert once per incident', async t => {
+  const report = {version:'0.3.14', operation:'restore-key', code:'verification-expired', incident:'9'.repeat(32)}
+  let saved, count=0, throttled=false
+  const env = {FEEDBACK_DB:{prepare:sql=>({
+    bind:(id,text)=>({
+      run:()=>{
+        assert.match(sql,/ON CONFLICT\(incident_id\) DO NOTHING/)
+        const changes = !throttled && !saved ? 1 : 0
+        if(changes) saved={id,text}
+        return {success:true,meta:{changes,last_row_id:1}}
+      },
+      first:()=>saved?.id===id?{id:1}:null
+    })
+  })}}
+  t.mock.method(console,'warn',()=>{})
+  const send = async data => {
+    const body=JSON.stringify(data)
+    const request = new Request(origin+'/app-feedback',{method:'POST',body,headers:{
+      'content-type':'application/json','content-length':String(Buffer.byteLength(body))
+    }})
+    const response = await onAppFeedback({request,env,waitUntil:()=>count++})
+    if (response.ok) assert.deepEqual(await response.json(),{saved:true})
+    return response.status
+  }
+  assert.equal(await send({...report,email:'person@example.com'}),400)
+  assert.equal(await send({...report,operation:'private task description'}),400)
+  assert.equal(await send({...report,code:'raw error'}),400)
+  const streamed = new Request(origin+'/app-feedback', {method:'POST', body:JSON.stringify(report),
+    headers:{'content-type':'application/json'}})
+  assert.equal((await onAppFeedback({request:streamed,env,waitUntil:()=>count++})).status,201)
+  assert.equal(await send(report),200)
+  throttled=true
+  assert.equal(await send({...report,incident:'b'.repeat(32)}),429)
+  assert.equal(await send(report),200)
+  assert.deepEqual(saved,{id:report.incident,text:'Dew 0.3.14 · restore-key · verification-expired'})
+  assert.equal(count,1)
 })

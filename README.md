@@ -40,4 +40,6 @@ The form at `/#feedback` posts to the Pages Function at `/feedback`. A static se
 
 A single atomic insert caps the beta at ten saved messages per rolling minute across the site. A burst can temporarily block other users. Mail quotas can be reached independently. An alert failure logs only the row ID and leaves the saved message intact. Check D1 directly if alerts stop. Remove `ALERT_URL` and redeploy to suspend alerts.
 
+Apply migrations/0002_feedback_logs.sql to preview and production D1 before deploying this update. The optional website log is previewed and masked before submission. The unsigned beta can also post a limited report to /app-feedback with only version, operation, error code and a random incident ID. App reports have a separate limit and retries reuse the ID. Verify both routes on preview before releasing the installer.
+
 For local development, run `npx wrangler pages dev public --d1 FEEDBACK_DB=local-feedback` with no alert secrets. Apply the schema to the isolated local binding before submitting test data. Never use production secrets locally.

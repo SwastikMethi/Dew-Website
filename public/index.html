@@ -78,7 +78,7 @@
   <div id="rainHero" class="rain-copy">
     <h1>Just say it.<br><em>Dew it.</em></h1>
     <p>Meet Dew, your free voice assistant for Windows. Talk through a task and let Dew take care of the clicks.</p>
-    <div class="actions"><button class="mainbtn" data-open="download"><i data-i="Windows"></i>Get Dew for Windows</button><button class="play" data-open="film"><span><i data-i="Play"></i></span>Watch film <small>0:17</small></button></div>
+    <div class="actions"><button class="mainbtn" data-open="download"><i data-i="Windows"></i>Get Dew for Windows</button><button class="play" data-open="film"><span><i data-i="Play"></i></span>Watch film <small>1:00</small></button></div>
   </div>
   <div id="tourNotes">
     <article class="rain-copy"><span class="kicker"><i data-i="AudioLines"></i>Voice</span><h2>Just keep <br>talking.</h2><p>Start my mic once. Ask me to open Downloads, then say “Sort these by type.” I’ll know which files you mean.</p></article>
@@ -105,6 +105,10 @@
 <div class="actions">
 <button class="mainbtn" data-open="app"><i data-i="AppWindow"></i>Preview app</button>
 <button class="play" data-open="download"><i data-i="Windows"></i>Get for Windows</button>
+</div>
+<div class="setup-video">
+<h3>Complete setup walkthrough <small>4:04</small></h3>
+<video controls playsinline preload="none" poster="./media/walkthrough.jpg" aria-label="Complete setup walkthrough"><source src="./media/walkthrough.mp4" type="video/mp4"></video>
 </div>
 <div class="windows-help">
 <details id="install">
@@ -135,7 +139,10 @@
 <label hidden>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>
 <label>Feedback<textarea name="feedback" rows="5" maxlength="2000" required aria-describedby="feedback-note"></textarea></label>
 <small id="feedback-note">Your feedback is stored privately in Cloudflare D1. Leave out passwords, API keys and security reports. <a href="/privacy#feedback">How we handle feedback</a></small>
-<button class="mainbtn" disabled>Send feedback</button>
+<label>Diagnostic log <span>(optional, up to 512 KiB)</span><input type="file" id="feedback-log" accept=".log,.txt,.json,.jsonl" aria-describedby="log-note"></label>
+<small id="log-note">Review the preview. Logs can contain private task details even after known secrets are masked.</small>
+<div id="log-review" hidden><label>Log preview<textarea id="log-preview" rows="5" readonly></textarea></label><button type="button" class="play" id="remove-log">Remove log</button></div>
+<button class="mainbtn" type="submit" disabled>Send feedback</button>
 <div role="status" tabindex="-1"></div>
 </form>
 </section>
