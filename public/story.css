@@ -51,6 +51,7 @@ article p,.end-copy p,.center p{margin-top:23px;max-width:455px}
 .windows-help summary:hover{color:var(--brand)}
 .windows-help summary:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
 .windows-help details p{font-size:.94rem;margin:0 0 15px;overflow-wrap:anywhere}
+.windows-help p a,#feedback-note a{color:var(--brand);text-decoration:underline;text-underline-offset:.16em}
 .actions a{display:inline-flex;align-items:center;justify-content:center;gap:9px}
 .release-note{display:block;margin-top:14px;font-size:.83rem;line-height:1.5;color:#253f5b;pointer-events:auto}
 .release-note a{text-decoration:underline;text-underline-offset:3px}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code signing policy — Dew</title>
+<link rel="icon" href="./media/dew.png">
+<link rel="stylesheet" href="./dew.css">
+<link rel="stylesheet" href="./policy.css">
+</head>
+<body>
+<main class="policy">
+<a class="brand" href="/" aria-label="Dew home"><span class="mark"></span>Dew</a>
+<h1>Code signing policy</h1>
+<time datetime="2026-12-29">Updated 29 December 2026</time>
+<p class="summary"><strong>Dew for Windows v0.3.14 is unsigned.</strong> Windows may show an unknown publisher warning or block this beta. Keep Windows protection enabled. If you need a verified publisher, wait for a signed release.</p>
+
+<h2>Check the installer</h2>
+<p>Use the <a href="/#install">Windows setup section</a> on getdew.pages.dev. When a download is available, compare its published SHA-256 value with the result of this PowerShell command from the folder containing the installer.</p>
+<p><code>Get-FileHash .\Dew-windows-x64.msi -Algorithm SHA256</code></p>
+<p>Compare all 64 characters, ignoring letter case. If they differ, do not run the installer. A match checks the file against the published copy. It cannot establish the publisher’s identity or guarantee that the software is safe.</p>
+
+<h2>Who reviews releases</h2>
+<p>Swastik Methi is Dew’s maintainer, committer, reviewer and release approver. The automated build creates the Windows installer from the release source and generates checksums. The maintainer reviews the draft release and the separate website download update before making the installer available here.</p>
+
+<h2>Plans for signing</h2>
+<p>Dew is seeking free code signing through SignPath.io with a certificate issued to SignPath Foundation. The Foundation has yet to approve or sign any Dew release.</p>
+<p>If approved, Swastik Methi will review and manually approve signing requests for Dew’s own Windows binaries and installer. The build will verify signatures before generating final checksums. Third-party components keep their original signing status.</p>
+<p>For a future signed release, check the expected publisher in the release information and verify the signature in <strong>Properties → Digital Signatures</strong> before installing. If the signature is missing or invalid on a release described as signed, stop and <a href="/#feedback">report the version and download date</a>.</p>
+<p><a href="/privacy">Privacy policy</a> · <a href="/">Back to Dew</a></p>
+</main>
+</body>
+</html>

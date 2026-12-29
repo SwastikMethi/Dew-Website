@@ -1,0 +1,9 @@
+.policy{max-width:760px;margin:auto;padding:clamp(24px,5vw,56px) 24px 72px}
+.policy .brand{width:fit-content;margin-bottom:clamp(44px,8vw,80px)}
+.policy h1{font-size:clamp(2.75rem,7vw,4.75rem);line-height:1.04;letter-spacing:-.055em}
+.policy h2{font-size:1.55rem;letter-spacing:-.035em;line-height:1.2;margin-top:2.3rem}
+.policy p{font-size:1rem;line-height:1.7;margin-top:.8rem;overflow-wrap:anywhere}
+.policy .summary{font-size:1.2rem;color:var(--fg);padding-bottom:1.5rem;border-bottom:1px solid var(--line)}
+.policy time{display:block;color:var(--muted);font-size:.875rem;margin-block:1rem 1.5rem}
+.policy p a{color:#0655ca;text-decoration:underline;text-underline-offset:.18em}
+.policy code{display:block;padding:1rem;background:var(--soft);border-radius:12px;font-size:.9rem}
