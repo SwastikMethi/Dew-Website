@@ -1,3 +1,4 @@
+import {installerUrl} from './installer.mjs'
 import release from './windows.mjs'
 
 if (release) {
@@ -6,7 +7,7 @@ if (release) {
   for (const button of document.querySelectorAll('[data-open="download"]')) {
     const link = document.createElement('a')
     link.className = button.className
-    link.href = '/download/windows/' + tag
+    link.href = installerUrl(tag)
     link.setAttribute('aria-label', button.textContent + ' · ' + label)
     link.append(...button.childNodes)
     const note = document.createElement('small')
