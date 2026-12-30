@@ -59,7 +59,7 @@ jobs:
           {
             echo
             echo "Installer checksum verified. Website tests passed."
-            echo "Check both buttons in the signed-out Pages preview, compare the hashes, and confirm all requests stay on Dew."
+            echo "Check both buttons in the signed-out Pages preview, compare the hashes, and confirm both links use the verified GitHub URL."
             echo "Review only the newest version. Recheck the release and changed files before merging."
             gh pr list --state open --json headRefName,url --jq '.[] | select(.headRefName | startswith("download/")) | "Other pending download proposal: " + .url'
           } >> "$RUNNER_TEMP/review.md"

@@ -1,7 +1,8 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
-import {api, download, installer} from '../lib/release.mjs'
+import {installer, installerUrl} from '../public/installer.mjs'
+import {api, download, installerAsset} from '../lib/release.mjs'
 import {verify} from '../scripts/update-download.mjs'
 import current from '../public/windows.mjs'
 
@@ -14,6 +15,7 @@ const assets = [
   {id:42, name:installer, state:'uploaded', size:bytes.length},
   {id:43, name:'SHA256SUMS', state:'uploaded', size:sums.length}
 ]
+const direct = 'https://github.com/SwastikMethi/Dew/releases/download/v0.3.12/Dew-windows-x64.msi'
 const target = 'https://release-assets.githubusercontent.com/test'
 function fixture(changes={}, checksums=sums) {
   return async (url, options) => {
@@ -21,7 +23,7 @@ function fixture(changes={}, checksums=sums) {
       return Response.json({tag_name:tag, draft:false, published_at:'2026-12-01', prerelease:true, assets, ...changes})
     assert.equal(options.redirect, 'manual')
     if (url === api + '/assets/43') return new Response(checksums)
-    if (url === api + '/assets/42') return Response.redirect(target)
+    if (url === direct) return Response.redirect(target)
     assert.equal(String(url), target)
     return new Response(bytes, {headers:{'content-type':'application/octet-stream','content-length':String(bytes.length),'location':target}})
   }
@@ -49,23 +51,27 @@ test('refuse stale, replaced, draft, incomplete or corrupt releases', async () =
     await assert.rejects(verify(tag, null, fixture({},invalid)))
 })
 
-test('only the approved version streams as an attachment without redirect headers', async () => {
-  const result = await download(approved, tag, fixture())
-  assert.equal(result.status, 200)
-  assert.equal(result.headers.get('location'), null)
-  assert.equal(result.headers.get('content-disposition'), 'attachment; filename="' + installer + '"')
-  assert.equal(await result.text(), bytes)
-  for (const release of [null, {...approved, tag:'v0.3.13'}])
-    assert.equal((await download(release, tag, fixture())).status, 404)
+test('legacy links redirect only the approved version to the direct MSI', () => {
+  assert.equal(installerUrl(tag), direct)
+  const result = download(approved, tag)
+  assert.equal(result.status, 302)
+  assert.equal(result.headers.get('location'), direct)
+  for (const release of [null, {...approved, tag:'v0.3.13'}]) {
+    const missing = download(release, tag)
+    assert.equal(missing.status, 404)
+    assert.equal(missing.headers.get('location'), null)
+  }
 })
 
-test('bad redirects, unavailable assets and invalid content return local help', async () => {
-  for (const response of [Response.redirect('https://example.com/'), new Response(null,{status:404}), new Response('<html>error</html>')]) {
+test('verification identifies failed requests and rejects unsafe redirects and invalid content', async () => {
+  await assert.rejects(verify(tag, null, async () => new Response(null,{status:403})), /Release v0.3.12 unavailable .*HTTP 403/)
+  for (const [response, reason] of [
+    [Response.redirect('https://example.com/'), /Unexpected asset redirect/],
+    [new Response(null,{status:404}), /Dew-windows-x64.msi unavailable .*HTTP 404/],
+    [new Response(bytes,{headers:{'content-length':String(bytes.length)}}), /Unexpected installer response/]
+  ]) {
     let requests = 0
-    const result = await download(approved, tag, async () => {requests++; return response})
+    await assert.rejects(installerAsset(direct, bytes.length, async () => {requests++; return response}), reason)
     assert.equal(requests, 1)
-    assert.equal(result.status, 502)
-    assert.equal(result.headers.get('location'), null)
-    assert.match(await result.text(), /href="\/#troubleshooting"/)
   }
 })

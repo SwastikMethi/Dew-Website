@@ -49,6 +49,7 @@ test('setup and troubleshooting stay on Dew before and after release', () => {
     assert.ok(home.includes(`<details id="${id}">`))
   }
   assert.equal(home.match(/data-open="download"/g)?.length, 2)
+  assert.ok(read('download.js').includes('link.href = installerUrl(tag)'))
   assert.match(read('dew.js'), /Dew is coming to Windows/)
   assert.doesNotMatch(home + read('dew.js'), /\/releases\/|install\.sh|\.zip/i)
 })
@@ -57,7 +58,9 @@ test('both entry points use local assets and simulated demos', () => {
   for (const name of readdirSync(site)) {
     if (!/\.(html|m?js|css)$/.test(name) && name !== '_redirects') continue
     const source = read(name)
-    assert.doesNotMatch(source, /github|(?:src|href)=["'](?:https?:)?\/\//i, name)
+    const checked = name === 'installer.mjs' ? source.replace('https://github.com/SwastikMethi/Dew/releases/download/', '') :
+      name === 'privacy.html' ? source.replace('GitHub serves installer downloads.', '') : source
+    assert.doesNotMatch(checked, /github|(?:src|href)=["'](?:https?:)?\/\//i, name)
     const local = name === 'feedback.js' ? source.replace("fetch('/feedback',", '') : source
     assert.doesNotMatch(local, /getUserMedia|getDisplayMedia|new WebSocket|\bfetch\s*\(/, name)
     for (const [, link, media] of source.matchAll(/(?:src|href)="\.\/([^"#?]+)"|\b(media\/[\w.-]+\.\w+)/g)) {

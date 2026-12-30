@@ -11,8 +11,8 @@ while `public/windows.mjs` exports `null`.
 ## Update the Windows download
 
 Cloudflare Pages project `getdew` deploys `public/` and the root `functions/`
-directory from `main`. The static preview above does not run Functions. Use a
-Pages preview or `npx wrangler pages dev public` to exercise the download.
+directory from `main`. Both buttons link directly to GitHub. The Pages Function redirects
+old `/download/windows/<tag>` links for the approved version only.
 
 1. Enable GitHub Actions pull request creation in this repository before the
    first release. Dispatch `windows-download.yml` on `main` with input `tag`
@@ -22,7 +22,7 @@ Pages preview or `npx wrangler pages dev public` to exercise the download.
 2. Review the newest proposal. Check the asset ID, size, beta flag and SHA-256
    against the tested build. In the signed-out preview, use both buttons,
    compare the files with `Get-FileHash .\Dew-windows-x64.msi` and inspect
-   browser requests. Only the Pages Function should contact the release host.
+   browser requests. Confirm both links use the verified GitHub URL.
    Check that a different version returns local help, then merge and repeat on
    production. Close any superseded proposals.
 3. If a download fails, restore a known good Pages deployment with local help.
