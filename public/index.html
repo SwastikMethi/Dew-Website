@@ -78,7 +78,7 @@
   <div id="rainHero" class="rain-copy">
     <h1>Just say it.<br><em>Dew it.</em></h1>
     <p>Meet Dew, your free voice assistant for Windows. Talk through a task and let Dew take care of the clicks.</p>
-    <div class="actions"><button class="mainbtn" data-open="download"><i data-i="Windows"></i>Get Dew for Windows</button><button class="play" data-open="film"><span><i data-i="Play"></i></span>Watch film <small>1:00</small></button></div>
+    <div class="actions"><button class="mainbtn" data-open="download" data-button="hero"><i data-i="Windows"></i>Get Dew for Windows</button><button class="play" data-open="film"><span><i data-i="Play"></i></span>Watch film <small>1:00</small></button></div>
   </div>
   <div id="tourNotes">
     <article class="rain-copy"><span class="kicker"><i data-i="AudioLines"></i>Voice</span><h2>Just keep <br>talking.</h2><p>Start my mic once. Ask me to open Downloads, then say “Sort these by type.” I’ll know which files you mean.</p></article>
@@ -104,7 +104,7 @@
 <p>Connect a provider, choose a model for planning and set up a voice model on your PC.</p>
 <div class="actions">
 <button class="mainbtn" data-open="app"><i data-i="AppWindow"></i>Preview app</button>
-<button class="play" data-open="download"><i data-i="Windows"></i>Get for Windows</button>
+<button class="play" data-open="download" data-button="setup"><i data-i="Windows"></i>Get for Windows</button>
 </div>
 <div class="setup-video">
 <h3>Complete setup walkthrough <small>4:04</small></h3>
@@ -114,6 +114,7 @@
 <details id="install">
 <summary>Install Dew on Windows</summary>
 <p id="availability">The Windows x64 installer is coming soon. You can try the setup in Preview app today.</p>
+<p>We count download clicks by button and version. Starting with 0.3.16, successful interactive setup automatically reports the version and whether it was a fresh install or upgrade. <a href="/privacy#counts">How counts work</a></p>
 <p>Before you install, read the <a href="/code-signing">Code signing policy</a> and <a href="/privacy">Privacy policy</a>.</p>
 <p>After downloading, open the MSI on a Windows x64 PC and follow the prompts. If you’re upgrading, quit Dew from the system tray first.</p>
 <p>Open Dew from Start, sign in and choose a provider. Try a typed request before setting up your microphone.</p>

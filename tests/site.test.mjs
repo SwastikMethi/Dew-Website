@@ -49,6 +49,9 @@ test('setup and troubleshooting stay on Dew before and after release', () => {
     assert.ok(home.includes(`<details id="${id}">`))
   }
   assert.equal(home.match(/data-open="download"/g)?.length, 2)
+  for (const button of ['hero','setup']) assert.ok(home.includes(`data-open="download" data-button="${button}"`))
+  assert.match(home, /href="\/privacy#counts"/)
+  assert.match(read('privacy.html'), /id="counts"/)
   assert.ok(read('download.js').includes('link.href = installerUrl(tag)'))
   assert.match(read('dew.js'), /Dew is coming to Windows/)
   assert.doesNotMatch(home + read('dew.js'), /\/releases\/|install\.sh|\.zip/i)
