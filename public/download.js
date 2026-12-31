@@ -8,15 +8,18 @@ if (release) {
     const link = document.createElement('a')
     link.className = button.className
     link.href = installerUrl(tag)
+    // Use the MSI's numeric version so click and setup totals group under the same release.
     const payload = JSON.stringify({event:'download_click', version:tag.slice(1), button:button.dataset.button})
     function count() {
       try {
+        // Queue the click without holding up navigation or treating it as a completed download.
         navigator.sendBeacon('/metrics', new Blob([payload], {type:'application/json'}))
       } catch {
         // Downloads must still work when the browser blocks reporting.
       }
     }
     link.addEventListener('click', count)
+    // Middle-click opens the link. Right-click only opens a menu.
     link.addEventListener('auxclick', event => { if (event.button === 1) count() })
     link.setAttribute('aria-label', button.textContent + ' · ' + label)
     link.append(...button.childNodes)
