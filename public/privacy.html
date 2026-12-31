@@ -12,7 +12,7 @@
 <main class="policy">
 <a class="brand" href="/" aria-label="Dew home"><span class="mark"></span>Dew</a>
 <h1>Privacy policy</h1>
-<time datetime="2026-12-29">Updated 29 December 2026</time>
+<time datetime="2026-12-31">Updated 31 December 2026</time>
 <p class="summary">This policy covers Dew for Windows and getdew.pages.dev. You can try the website demo without sharing your screen or microphone. In the Windows app, what leaves your PC depends on the services you choose and the tasks you request.</p>
 
 <h2>Screen, voice and requests</h2>
@@ -30,6 +30,10 @@
 
 <h2>Diagnostics on your PC</h2>
 <p>Dew keeps basic failure records locally, including timing, action category and outcome. Optional detailed logs may include personal details in requests, actions and errors. Both have a seven-day retention period. Turning detailed logging off stops new entries. Use <strong>Settings → Diagnostics → Delete logs</strong> to clear detailed logs. Basic records expire separately.</p>
+
+<h2 id="counts">Download and installation counts</h2>
+<p>Clicking a Windows download link sends the button location and version to this site. Starting with Dew 0.3.16, interactive Windows setup automatically sends the version and whether a fresh install or upgrade succeeded. Silent installs, repairs, removals and failed or cancelled setups send nothing.</p>
+<p>Cloudflare receives your IP address when delivering these requests. We retain daily totals in Cloudflare D1 by UTC date, version, event and button. These counters contain no IP addresses, device IDs or activity logs. We do not link clicks to installations. Counts have no automatic deletion schedule.</p>
 
 <h2>Website and preview</h2>
 <p>Cloudflare delivers the site and handles feedback. GitHub serves installer downloads. This involves network data such as your IP address and browser information. The simulated app preview stores settings and sample memories in your browser. Use <strong>Reset preview</strong> or clear site data to remove them.</p>

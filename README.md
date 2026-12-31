@@ -2,11 +2,32 @@
 
 Serve `public/` as a static site with HTTP byte range support for the film.
 For local review run `npx serve public -l tcp://127.0.0.1:4330` and open http://127.0.0.1:4330/.
-Run `node --test` from this directory. No build step is required.
+With Node 24 (as in CI), run `node --test` from this directory. No build step is required.
 
 The browser preview and tasks are simulated. Setup and troubleshooting live at
 `/#install` and `/#troubleshooting`. Both download buttons show availability
 while `public/windows.mjs` exports `null`.
+
+## Download and setup counts
+
+Apply [0003_metrics.sql](migrations/0003_metrics.sql) in the D1 console for
+`dew-feedback-preview` first. Verify both buttons on the preview and check
+the query below. Apply the same SQL to `dew-feedback` before merging.
+Both environments reuse their own `FEEDBACK_DB` binding. The change is additive.
+The current release starts counting clicks as soon as the site deploys.
+Install counts start with interactive 0.3.16 installers.
+
+```sql
+SELECT day, version, event, button, total
+FROM daily_metrics
+ORDER BY day DESC, version, event, button;
+```
+
+Each POST to `/metrics` increments one UTC bucket. A blank button denotes
+an installer report. No identifiers connect clicks and installs. Direct
+downloads can bypass the site. Blocked, offline or fabricated requests
+affect these estimates. Use Cloudflare rate limiting on this public route
+if needed. Roll back Pages to stop collection without dropping data.
 
 ## Update the Windows download
 
@@ -30,7 +51,7 @@ old `/download/windows/<tag>` links for the approved version only.
    `public/windows.mjs` to disable downloads. Verify both buttons again.
 ## Feedback setup
 
-The form at `/#feedback` posts to the Pages Function at `/feedback`. A static server alone cannot save messages. Run `node --test` before deployment.
+The form at `/#feedback` posts to the Pages Function at `/feedback`. A static server alone cannot save messages. With Node 24 (as in CI), run `node --test` before deployment.
 
 1. Create two D1 databases, `dew-feedback-preview` and `dew-feedback`. Run [the schema](migrations/0001_feedback.sql) once in each D1 console. In the getdew Pages project, bind `FEEDBACK_DB` to the preview database for Preview and to the other database for Production. Keep preview isolated from production data and credentials.
 2. Create a Google Apps Script project for each environment using [feedback.gs](scripts/feedback.gs). In Project Settings → Script Properties set `ALERT_TO` to the owner’s approved inbox and `ALERT_SECRET` to a different random secret of at least 32 bytes for each environment. Deploy as a web app running as the owner, accessible to anyone. Authorize MailApp privately. Only a matching secret triggers the fixed email.

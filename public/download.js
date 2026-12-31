@@ -8,6 +8,16 @@ if (release) {
     const link = document.createElement('a')
     link.className = button.className
     link.href = installerUrl(tag)
+    const payload = JSON.stringify({event:'download_click', version:tag.slice(1), button:button.dataset.button})
+    function count() {
+      try {
+        navigator.sendBeacon('/metrics', new Blob([payload], {type:'application/json'}))
+      } catch {
+        // Downloads must still work when the browser blocks reporting.
+      }
+    }
+    link.addEventListener('click', count)
+    link.addEventListener('auxclick', event => { if (event.button === 1) count() })
     link.setAttribute('aria-label', button.textContent + ' · ' + label)
     link.append(...button.childNodes)
     const note = document.createElement('small')

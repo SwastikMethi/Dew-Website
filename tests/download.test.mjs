@@ -1,4 +1,6 @@
 import {test} from 'node:test'
+import {readFileSync} from 'node:fs'
+import {runInNewContext} from 'node:vm'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {installer, installerUrl} from '../public/installer.mjs'
@@ -73,5 +75,42 @@ test('verification identifies failed requests and rejects unsafe redirects and i
     let requests = 0
     await assert.rejects(installerAsset(direct, bytes.length, async () => {requests++; return response}), reason)
     assert.equal(requests, 1)
+  }
+})
+
+test('each download activation counts once without redirecting or waiting', async () => {
+  const script = readFileSync(new URL('../public/download.js', import.meta.url), 'utf8').replace(/^import .*$/gm, '')
+  const reports = []
+  const navigator = {sendBeacon(url, blob) { reports.push([url, blob]) }}
+  const buttons = ['hero','setup'].map(button => ({
+    dataset:{button}, childNodes:[], parentNode:{after() {}}, replaceWith(link) { this.link = link }
+  }))
+  const document = {
+    querySelectorAll:() => buttons, getElementById:() => ({}),
+    createElement:() => ({append() {}, setAttribute() {}, addEventListener(type, fn) { this[type] = fn }})
+  }
+  runInNewContext(script, {release:null, document, navigator, Blob, installerUrl})
+  assert.ok(buttons.every(button => !button.link))
+  runInNewContext(script, {release:approved, document, navigator, Blob, installerUrl})
+  assert.equal(reports.length, 0)
+  for (const {link} of buttons) {
+    link.click()
+    link.auxclick({button:1})
+    link.auxclick({button:2})
+  }
+  assert.equal(reports.length, 4)
+  for (const [index,[url, blob]] of reports.entries()) {
+    assert.equal(url, '/metrics')
+    assert.equal(blob.type, 'application/json')
+    assert.deepEqual(JSON.parse(await blob.text()), {
+      event:'download_click', version:'0.3.12', button:index < 2 ? 'hero' : 'setup'
+    })
+  }
+  for (const send of [() => false, () => { throw Error('blocked') }]) {
+    navigator.sendBeacon = send
+    for (const {link} of buttons) {
+      link.click()
+      assert.equal(link.href, direct)
+    }
   }
 })
